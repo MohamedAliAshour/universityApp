@@ -1,0 +1,16 @@
+﻿@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "تأكيد البريد الإليكتروني";
+}
+
+<h1 class="mb-4 el-messiri-bold">@ViewData["Title"]</h1>
+
+<p class="mb-4 el-messiri-bold">الرجاء التأكد من وصول الرسالة الي بريدك الإلكتروني</p>
+
+<p class="text-muted el-messiri-bold">
+    لم تصلك رسالة التأكيد؟
+    <a id="resend-confirmation" asp-page="./ResendEmailConfirmation" class="text-decoration-underline fw-semibold el-messiri-bold">
+        اضغط هنا لإعادة ارسال رسالة التأكيد
+    </a>.
+</p>

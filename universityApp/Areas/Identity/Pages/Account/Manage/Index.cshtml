@@ -1,0 +1,66 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "الحساب الشخصي";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<h3 class="el-messiri-bold">@ViewData["Title"]</h3>
+<partial name="_StatusMessage" for="StatusMessage" />
+<form id="profile-form" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-6">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Username" class="form-control el-messiri-bold" placeholder="Please choose your username." disabled />
+                <label asp-for="Username" class="form-label el-messiri-bold">الأسم</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.PhoneNumber" class="form-control el-messiri-bold" placeholder="Please enter your phone number." />
+                <label asp-for="Input.PhoneNumber" class="form-label el-messiri-bold">رقم الهاتف</label>
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <!-- Graduation -->
+            <div class="form-floating mb-3">
+                <div class="form-floating">
+                    <select asp-for="Input.GradId" class="form-select el-messiri-bold" aria-required="true" asp-items="ViewBag.GradId"></select>
+                    <label asp-for="Input.GradId" class="el-messiri-bold">السنة الدراسية</label>
+                </div>
+                <span asp-validation-for="Input.GradId" class="text-danger"></span>
+            </div>
+            <!-- Specialization -->
+            <div class="form-floating mb-3">
+                <div class="form-floating">
+                    <select asp-for="Input.SpecializationId" class="form-select el-messiri-bold" aria-required="true" asp-items="ViewBag.SpecializationId"></select>
+                    <label asp-for="Input.SpecializationId" class="el-messiri-bold">التخصص</label>
+                </div>
+                <span asp-validation-for="Input.SpecializationId" class="text-danger"></span>
+            </div>
+            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary el-messiri-bold">حفظ</button>
+        </div>
+        <div class="col-md-6">
+            <div  class="form-group">
+                <label asp-for="Input.ProfilePicture" class="w-100 el-messiri-bold">صورة شخصية</label>
+                @if (Model.Input.ProfilePicture != null)
+                {
+                    <img id="PrpfilePicture" alt="profile" class="profile-picture" src="data:image/*;base64,@(Convert.ToBase64String(Model.Input.ProfilePicture))" />
+                }
+                else
+                {
+                    <img id="PrpfilePicture" alt="profile" class="profile-picture" src="~/images/f10ff70a7155e5ab666bcdd1b45b726d.jpg"/>
+                }
+                <div class="custom-file mt-2">
+                    <input type="file" accept="image/*" asp-for="Input.ProfilePicture" class="custom-file-input" 
+                    onchange="document.getElementById('PrpfilePicture').src = window.URL.createObjectURL(this.files[0])" />
+                       
+               @*      <label class="custom-file-input" asp-for="Input.ProfilePicture">Choose Picture...</label> *@
+                    <span asp-validation-for="Input.ProfilePicture" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

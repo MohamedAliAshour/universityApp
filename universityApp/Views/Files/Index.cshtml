@@ -1,0 +1,162 @@
+﻿@model IEnumerable<Interfaces.ViewModels.FilesVM.GetFilessWithPaginationViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Files</h1>
+
+<!-- Display the success message if TempData["SuccessMessage"] is set -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-dismissible alert-success">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <strong class="el-messiri-bold">@TempData["SuccessMessage"]</strong>
+    </div>
+}
+
+<!-- Display the error message if TempData["ErrorMessage"] is set -->
+@if (TempData["SuccessDelete"] != null)
+{
+    <div class="alert alert-dismissible alert-primary">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <strong class="el-messiri-bold">@TempData["SuccessDelete"]</strong>
+    </div>
+}
+
+
+<p>
+    <a asp-action="Create" class="btn btn-primary el-messiri-bold">رفع ملف</a>
+</p>
+<form id="DeleteForm" asp-action="DeleteConfirmed" asp-controller="Files" method="post">
+    <table id="mytable" class="table">
+        <thead>
+            <tr class="table-warning">
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.Name) *@
+                    اسم الملف
+                </th>
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.Description) *@
+                    وصف الملف
+                </th>
+                <th class="el-messiri-bold">
+                    @*  @Html.DisplayNameFor(model => model.Material) *@
+                    المواد
+                </th>
+                <th class="el-messiri-bold">
+                    @*  @Html.DisplayNameFor(model => model.FileYear) *@
+                    سنة الملف
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @* @foreach (var item in Model) {
+            <tr class="table-warning">
+            <td>
+            @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+            @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+            @Html.DisplayFor(modelItem => item.Material.Name)
+            </td>
+            <td>
+            @Html.DisplayFor(modelItem => item.FileYear)
+            </td>
+            <td>
+            <a asp-action="Edit" asp-route-id="@item.FilesId">Edit</a> |
+            <a asp-action="Details" asp-route-id="@item.FilesId">Details</a> |
+            <a asp-action="Delete" asp-route-id="@item.FilesId">Delete</a>
+            </td>
+            </tr>
+            } *@
+        </tbody>
+    </table>
+</form>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this file?
+            </div>
+            <div class="modal-footer">
+                <form id="deleteForm" asp-action="DeleteConfirmed" asp-controller="Files" method="post">
+                    <input type="hidden" id="filesId" name="filesId" />
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section scripts {
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            /*debugger*/
+
+            var table = $("#mytable").DataTable({
+                "processing": true,
+                "serverSide": true,
+                "bDestroy": true,
+                "filter": true,
+                "ajax": {
+                    "url": "/Files/get-Files-with-pagination",
+                    "type": "POST",
+                    "dataType": "json"
+                },
+
+                "language": {
+                    processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+                },
+                "columns": [
+                    { data: "name" },
+                    { data: "description" },
+                    { data: "materialName" },
+                    { data: "fileYear" },
+                    {
+                        data: "filesId",
+                        render: function (data) {
+                            return `<a class='btn btn-outline-dark btn-sm el-messiri-bold' href='#' data-bs-toggle='modal' data-bs-target='#deleteConfirmationModal' data-file-id='${data}'>حذف</a>`;
+                            // return "<a class='btn btn-outline-dark btn-sm' href='/Files/Delete/" + data + "'>Delete</a>";
+                        }
+                    }
+
+                ],
+            });
+
+            // Add the 'table-warning' class to the DataTable
+            $("#mytable").addClass("table-warning el-messiri-bold");
+
+            // Handle the delete button click
+            $('#deleteConfirmationModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var fileId = button.data('file-id'); // Extract info from data-* attributes
+
+                console.log("File ID:", fileId); // Debugging line to check if fileId is being retrieved correctly
+
+                // Update the form action and fileId input field
+                var modal = $(this);
+                modal.find('#filesId').val(fileId);
+                $('#deleteForm').attr('action', `/Files/DeleteConfirmed`);
+            });
+
+        });
+    </script>
+}
+
+

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Interfaces.ViewModels.GradVM.GetGradsWithPaginationViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Grads</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-dark">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr class="table-warning">
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Valid)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+            <tr class="table-warning">
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Valid)
+            </td>
+            <td>
+               @*  <a asp-action="Edit" asp-route-id="@item.GradId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.GradId">Details</a> | *@
+                    <a asp-action="Delete" class="btn btn-outline-dark btn-sm" asp-route-id="@item.GradId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

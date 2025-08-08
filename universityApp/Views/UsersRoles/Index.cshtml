@@ -1,0 +1,151 @@
+﻿@model IEnumerable<GetUserViewModel>
+
+@{
+    ViewData["Title"] = "UserRoles";
+}
+
+<h1>UserRoles</h1>
+
+<a asp-action="Add" class="btn btn-dark">Create New</a>
+
+<form id="deleteForm" asp-action="DeleteConfirmed" asp-controller="UsersRoles" method="post">
+<table id="mytable" class="table mt-4">
+    <thead>
+        <tr class="table-warning">
+            <th>
+                StudentName
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Specialization
+            </th>
+            <th>
+                Grade
+            </th>
+            <th>
+                Roles
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @*  @foreach (var item in Model)
+        {
+        <tr class="table-warning">
+        <td>
+        @Html.DisplayFor(modelItem => item.StudentName)
+        </td>
+        <td>
+        @Html.DisplayFor(modelItem => item.Email)
+        </td>
+        <td>
+        @Html.DisplayFor(modelItem => item.GradName)
+        </td>
+        <td>
+        @Html.DisplayFor(modelItem => item.SpecializationName)
+        </td>
+        <td>
+        @string.Join(" , ", item.Roles.ToList())
+        </td>
+        <td>
+        <a asp-controller="UsersRoles" asp-action="ManageRoles" class='btn btn-outline-dark btn-sm' asp-route-Id="@item.Id">Manage Roles</a>
+        <a asp-controller="UsersRoles" asp-action="Edit" class='btn btn-outline-dark btn-sm' asp-route-Id="@item.Id">Edit</a>
+        </td>
+        </tr>
+        } *@
+    </tbody>
+</table>
+</form>
+
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this user?
+            </div>
+            <div class="modal-footer">
+                <form id="deleteForm" asp-action="DeleteConfirmed" asp-controller="UsersRoles" method="post">
+                    <input type="hidden" id="userId" name="userId" />
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts {
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            /*debugger*/
+
+            var table = $("#mytable").DataTable({
+                "processing": true,
+                "serverSide": true,
+                "bDestroy": true,
+                "filter": true,
+                "ajax": {
+                    "url": "/UsersRoles/get-UserRoles-with-pagination",
+                    "type": "POST",
+                    "dataType": "json"
+                },
+                "language": {
+                    processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+                },
+                "columns": [
+                    { data: "studentName" },  // Maps to StudentName in the model
+                    { data: "email" },        // Maps to Email in the model
+                    { data: "gradName" },     // Maps to GradName in the model
+                    { data: "specializationName" }, // Maps to SpecializationName in the model
+                    {
+                        data: "roles",        // Maps to the Roles array
+                        render: function (data) {
+                            return data.join(", ");
+                        }
+                    },
+                    {
+                        data: "id",           // Maps to the Id of the user for actions
+                        render: function (data) {
+                            return `
+                            <a class='btn btn-outline-dark btn-sm' href='/UsersRoles/ManageRoles/${data}'>Manage Roles</a>
+                            <a class='btn btn-outline-dark btn-sm' href='/UsersRoles/Edit/${data}'>Edit</a>
+                            <a class='btn btn-outline-dark btn-sm' href='#' data-bs-toggle='modal' data-bs-target='#deleteConfirmationModal' data-user-id='${data}'>Delete</a>`;
+                        }
+                    }
+                ],
+            });
+
+            // Add the 'table-warning' class to the DataTable
+            $("#mytable").addClass("table-warning");
+
+            $('#deleteConfirmationModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget); // Button that triggered the modal
+                var userId = button.data('user-id'); // Extract info from data-* attributes
+
+                // Debugging: Check if userId is being retrieved correctly
+                console.log("User ID:", userId); // Add this line to check the value
+
+                // Update the form action and userId input field
+                var modal = $(this);
+                modal.find('#userId').val(userId); // Ensure this line is correct
+                $('#deleteForm').attr('action', `/UsersRoles/DeleteConfirmed`);
+            });
+
+        });
+
+    </script>
+}
+
+
+

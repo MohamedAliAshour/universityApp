@@ -1,0 +1,132 @@
+﻿@model Interfaces.ViewModels.FilesVM.SaveFilesViewModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@* <style>
+    /* Sketchy theme customization with beige background */
+    .flatpickr-calendar {
+        border: 2px dashed #333; /* Example of sketchy border */
+        background-color: #f5f5dc; /* Beige background */
+        font-family: 'Comic Sans MS', cursive; /* Example font that looks sketchy */
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2); /* Soft shadow */
+    }
+
+    .flatpickr-day {
+        border-radius: 5px;
+        color: #333; /* Text color */
+        border: 1px solid #ddd; /* Light border for each day */
+        background-color: #f5f5dc; /* Beige background for days */
+    }
+
+        .flatpickr-day:hover, .flatpickr-day:focus {
+            background-color: #e6e6b8; /* Slightly darker beige on hover */
+        }
+
+    .flatpickr-months {
+        font-size: 1.2em; /* Larger font for month/year */
+        border-bottom: 2px dashed #333; /* Sketchy border */
+        margin-bottom: 10px;
+        background-color: #f5f5dc; /* Beige background for month/year */
+    }
+
+    .flatpickr-prev-month, .flatpickr-next-month {
+        color: #333; /* Navigation buttons color */
+    }
+
+    .flatpickr-current-month {
+        font-weight: bold; /* Bold current month */
+        background-color: #f5f5dc; /* Beige background */
+    }
+
+    
+</style> *@
+
+<h1>Create</h1>
+
+<h4>File</h4>
+<hr />
+<div class="row">
+    <!-- Form Column -->
+    <div class="col-md-6">
+        <!-- Changed from col-md-4 to col-md-6 for more space -->
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                @* Hidden input for Name to keep track of file name in the model *@
+                <input type="hidden" asp-for="Name" />
+                @* Display the validation error for the Name property *@
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label el-messiri-bold">وصف الملف</label>
+                <input asp-for="Description" class="form-control el-messiri-bold" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaterialId" class="control-label el-messiri-bold">الماده</label>
+                <select asp-for="MaterialId" class="form-control el-messiri-bold" asp-items="ViewBag.MaterialId"></select>
+                <span asp-validation-for="MaterialId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FileYear" class="control-label el-messiri-bold">سنة الملف</label>
+                <select asp-for="FileYear" class="form-control el-messiri-bold">
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                </select>
+                <span asp-validation-for="FileYear" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label id="uploadedFile" class="control-label el-messiri-bold">رفع ملف</label>
+                <input type="file" name="uploadedFile" class="form-control" />
+            </div>
+            <br>
+            <div class="form-group">
+                <input type="submit" value="حفظ" class="btn btn-primary el-messiri-bold" />
+                <a asp-action="Index" class="btn btn-dark">رجوع</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Card Column -->
+    <div class="col-md-6 d-flex justify-content-center align-items-center" style="margin-top: -40px;">
+        <!-- Changed from col-md-4 to col-md-6 for more space -->
+        <div class="card text-white bg-dark mb-3" style="width: 30rem; height: 15rem;">
+            <div class="card-header text-center el-messiri-bold">! تنبيه</div>
+            <div class="card-body">
+                <p class="card-text el-messiri-bold">
+                    اسم الفايل المرفوع سيكون بنفس اسمه داخل شاشة تنزيل الملفات بدون ادخل اسم للفايل
+                    المطلوب ادخل وصف يصف الفايل جيدا حتي يستطيع الطالب البحث عنه بسهولة
+                </p>
+                <p class="card-text el-messiri-bold">
+                    المطلوب ادخل وصف يصف الفايل جيدا و جعل اسم الفايل قبل الرفع اسم يستطيع الطالب البحث عنه بسهولة
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        <partial name="_ValidationScriptsPartial" />
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    @* <script>
+        // Datepicker
+        document.addEventListener('DOMContentLoaded', function () {
+            flatpickr(".flatpickr-input", {
+                dateFormat: "Y/m/d", // Flatpickr format for "MM/dd/yyyy"
+                altInput: true,
+                altFormat: "Y/m/d", // Format for displaying in the input field
+
+            });
+            
+        });
+    </script> *@
+}

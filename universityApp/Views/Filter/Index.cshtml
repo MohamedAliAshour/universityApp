@@ -1,0 +1,148 @@
+﻿@model IEnumerable<Interfaces.ViewModels.FilesVM.GetFilessWithPaginationViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+
+@* <p>
+    <a asp-action="Create">Create New</a>
+</p> *@
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-dismissible alert-primary">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <strong class="el-messiri-bold">@TempData["ErrorMessage"]</strong>
+    </div>
+}
+
+
+<form id="downloadForm" asp-action="DownloadSelectedFiles" asp-controller="Filter" method="post">
+    <p>
+        <button type="submit" class="btn btn-primary el-messiri-bold">تحميل</button>
+    </p>
+    <table id="mytable" class="table">
+        <thead>
+            <tr class="table-warning">
+
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.Name) *@
+                    اسم الملف
+                </th>
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.Description) *@
+                    وصف الملف
+                </th>
+                <th class="el-messiri-bold">
+                   @*  @Html.DisplayNameFor(model => model.Material) *@
+                   المواد
+                </th>
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.FileYear) *@
+                    سنة الملف
+                </th>
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.GradName) *@
+                    السنة
+                </th>
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.Specialization) *@
+                    التخصص
+                </th>
+                <th class="el-messiri-bold">
+                    @* @Html.DisplayNameFor(model => model.Semester) *@
+                    الترم
+                </th>
+                <th class="el-messiri-bold">اختار</th> <!-- Header for the checkbox column -->
+            </tr>
+        </thead>
+        <tbody>
+            @* @foreach (var item in Model) {
+            <tr>
+            <td>
+            @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+            @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+            @Html.DisplayFor(modelItem => item.Material.Name)
+            </td>
+            <td>
+            <a asp-action="Edit" asp-route-id="@item.FilesId">Edit</a> |
+            <a asp-action="Details" asp-route-id="@item.FilesId">Details</a> |
+            <a asp-action="Delete" asp-route-id="@item.FilesId">Delete</a>
+            </td>
+            </tr>
+            } *@
+        </tbody>
+      @*   <tfoot>
+            <tr>
+                <th> @Html.DisplayNameFor(model => model.Name)</th>
+                <th> @Html.DisplayNameFor(model => model.Description)</th>
+                <th> @Html.DisplayNameFor(model => model.Material)</th>
+                <th> @Html.DisplayNameFor(model => model.FileYear)</th>
+                <th> @Html.DisplayNameFor(model => model.GradName)</th>
+                <th> @Html.DisplayNameFor(model => model.Specialization)</th>
+                <th> @Html.DisplayNameFor(model => model.Semester)</th>
+                <th>Start date</th>
+            </tr>
+        </tfoot> *@
+    </table>
+</form>
+
+@section scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            /*debugger*/
+
+            var table = $("#mytable").DataTable({
+                "processing": true,
+                "serverSide": true,
+                "bDestroy": true,
+                "filter": true,
+                "ajax": {
+                    "url": "/Filter/get-Files-with-pagination",
+                    "type": "POST",
+                    "dataType": "json"
+                },
+
+                "language": {
+                    processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+                },
+                "columns": [
+                    { data: "name" },
+                    { data: "description" },
+                    { data: "materialName" },
+                    { data: "fileYear" },
+                    { data: "gradName" },
+                    { data: "specialization" },
+                    { data: "semester" },
+                    {
+                        data: "filesId",
+                        render: function (data, type, row) {
+                            return '<input type="checkbox" name="selectedFiles" value="' + data + '" />';
+                        },
+                        orderable: false // Disable ordering for the checkbox column
+                    },
+                    // {
+                    //     data: "id",
+                    //     render: function (data) {
+                    //         return "<a class='btn btn-secondary btn-sm' href='/building/Update/" + data + "'>Edit</a>";
+                    //     }
+                    // }
+                ],
+            });
+            // Add the 'table-warning' class to the DataTable
+            $("#mytable").addClass("table-warning el-messiri-bold");
+        });
+
+    </script>
+}
+
+
+

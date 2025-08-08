@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "About Me";
+}
+<style>
+    /* Custom styling for the card */
+    .card {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        max-width: 600px; /* Smaller width */
+        margin: auto; /* Center the card */
+    }
+
+    .card-body {
+        padding: 1.5rem; /* Reduced padding */
+    }
+
+    .card-header {
+        background-color: #555555;
+        color: white;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        text-align: center;
+        font-size: 1.3rem; /* Slightly smaller font */
+        padding: 1rem; /* Reduced padding */
+    }
+
+    /* Custom styling for the profile picture */
+    img.square-photo {
+        border: 3px solid #343a40;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        width: 100%;
+        height: auto;
+        max-width: 150px; /* Smaller image size */
+    }
+
+    h1.display-4 {
+        color: #007bff;
+        font-weight: bold;
+        font-size: 1.8rem; /* Smaller font */
+        text-align: center;
+    }
+
+    p.lead {
+        font-size: 1.1em; /* Reduced font size */
+        color: #555;
+        text-align: center;
+    }
+
+    .card-footer {
+        text-align: center;
+        background-color: #f1f1f1;
+        padding: 0.75rem; /* Reduced padding */
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+
+        .card-footer a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .card-footer a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Card Layout -->
+            <div class="card">
+                <!-- Header Section -->
+                <div class="card-header">
+                    Mohamed Ali Ashour
+                </div>
+
+                <!-- Body Section -->
+                <div class="card-body text-center">
+                    <!-- Profile Image -->
+                    <img src="~/images/Screenshot 2024-09-29 164318.png" alt="Mohamed Ali Ashour" class="img-fluid square-photo mb-4" />
+
+                    <!-- About Text -->
+                    <h1 class="display-4 text-body">About Me</h1>
+                    <p class="lead">Hi! I'm Mohamed Ali Ashour, a passionate developer.</p>
+                </div>
+
+                <!-- Footer Section: Contact Information -->
+                <div class="card-footer">
+                    <h5>Contact Information:</h5>
+                    <p>
+                        <strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mohamedaliashour2003@gmail.com" target="_blank" rel="noopener noreferrer">mohamedaliashour2003@gmail.com</a><br>
+                        <strong>GitHub:</strong> <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a><br>
+                        <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/yourusername" target="_blank">linkedin.com/in/yourusername</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
